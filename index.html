@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Биологи 11-р анги: товч тойм</title>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f7f4;--surf:#fff;--ink:#12302b;--mut:#4f6b64;--line:#cfe0d9;--acc:#17705f;--acc2:#e8f3ee;--hi:#b4531c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b18;--surf:#162723;--ink:#e3f1ec;--mut:#9ab8af;--line:#294039;--acc:#5fc7ae;--acc2:#1d332d;--hi:#f0a36b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1b18;--surf:#162723;--ink:#e3f1ec;--mut:#9ab8af;--line:#294039;--acc:#5fc7ae;--acc2:#1d332d;--hi:#f0a36b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 "Fira Sans",system-ui,"Segoe UI",Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{max-width:860px;margin:0 auto;padding:28px 20px 8px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.15;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
+header p{margin:0;color:var(--mut);max-width:60ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-top:14px}
+nav div{max-width:860px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;padding:10px 20px}
+nav a{flex:none;padding:7px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px;background:var(--surf)}
+nav a[aria-current=true]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:500}
+nav a:focus-visible,button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+main{max-width:860px;margin:0 auto;padding:20px 20px 60px}
+h2{font-size:clamp(24px,4.5vw,32px);margin:8px 0 14px;line-height:1.2}
+.pts{display:grid;gap:10px}
+.pt{background:var(--surf);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:6px;padding:12px 16px}
+.pt b{color:var(--acc)}
+.pt ul{margin:6px 0 0;padding-left:20px}
+.eq{font-weight:500;background:var(--acc2);border-radius:6px;padding:10px 14px;margin:2px 0}
+h3{margin:30px 0 4px;font-size:20px}
+.sub{color:var(--mut);margin:0 0 12px;font-size:15px}
+.q{background:var(--surf);border:1px solid var(--line);border-radius:6px;margin-bottom:8px}
+.q button{all:unset;display:block;width:100%;box-sizing:border-box;padding:12px 16px;cursor:pointer}
+.q .a{display:none;padding:0 16px 12px;color:var(--mut)}
+.q[data-open=true] .a{display:block}
+.q[data-open=true] button{font-weight:500;color:var(--acc)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:30px}
+.pager a{color:var(--acc);text-decoration:none;font-weight:500}
+.tools{display:flex;justify-content:flex-end;max-width:860px;margin:0 auto;padding:0 20px}
+.tools button{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--mut);border-radius:6px;padding:4px 10px;cursor:pointer;margin-top:6px}
+</style>
+</head>
+<body>
+<header>
+<h1>Биологи, 11-р анги</h1>
+<p>Долоон сэдвийн гол ойлголтууд. Сэдвээ сонгоод, доор нь байгаа асуултуудыг дарж өөрийгөө шалгаарай.</p>
+</header>
+<nav><div id="tabs"></div></nav>
+<div class="tools"><button id="th" type="button">Харанхуй / гэрэлтэй горим</button></div>
+<main id="view"></main>
+<script>
+var T=[
+{id:"cell",n:"Эс",t:"Эсийн бүтэц, үүрэг",p:[
+"<b>Эсийн онол:</b> бүх амьд organism эсээс тогтоно, эс нь зөвхөн эсээс үүснэ.",
+"<b>Прокариот</b> эс (бактери) нухасгүй. <b>Эукариот</b> эс (ургамал, амьтан, мөөг) нухастай.",
+"<b>Органоидууд:</b><ul><li>Цөм: удамшлын мэдээллийг хадгална.</li><li>Митохондри: эсийн амьсгал, АТФ үйлдвэрлэнэ.</li><li>Рибосом: уураг нийлэгжүүлнэ.</li><li>ЭПС: бодис зөөвөрлөнө (барзгар ба гөлгөр).</li><li>Голжийн аппарат: бодисыг боловсруулж савлаж гаргана.</li><li>Лизосом: задлан шингээнэ.</li><li>Хлоропласт (зөвхөн ургамалд): фотосинтез хийнэ.</li><li>Эсийн хана, вакуоль: ургамлын эсэд байна.</li></ul>",
+"<b>Эсийн мембран:</b> фосфолипидийн давхарга бөгөөд бодис нэвтрүүлэх шүүлтүүр болно. Идэвхгүй зөөвөрлөлт (диффуз, осмос) энерги шаарддаггүй. Идэвхтэй зөөвөрлөлт АТФ шаардана."],
+q:[["Аль органоид АТФ үйлдвэрлэдэг вэ?","Митохондри."],["Ургамлын эсэд байдаг, амьтны эсэд байдаггүй органоидуудыг нэрлэ.","Хлоропласт, эсийн хана, том вакуоль."],["Осмос ба идэвхтэй зөөвөрлөлтийн гол ялгаа юу вэ?","Осмос энерги шаарддаггүй. Идэвхтэй зөөвөрлөлт АТФ зарцуулна."]]},
+{id:"chem",n:"Химийн найрлага",t:"Эсийн химийн найрлага",p:[
+"<b>Органик бус бодис:</b> ус, эрдэс давс.",
+"<b>Нүүрс ус:</b> энерги өгнө (глюкоз, цардуул, целлюлоз).",
+"<b>Липид (өөх тос):</b> нөөц энерги, мембраны бүтэц.",
+"<b>Уураг:</b> амин хүчлээс тогтоно. Фермент, тээвэр, хамгаалалтын үүрэгтэй.",
+"<b>Нуклейн хүчил:</b> ДНХ ба РНХ. Удамшлын мэдээллийг хадгалж дамжуулна.",
+"<b>Фермент:</b> биохимийн урвалыг түргэсгэдэг уураг. Температур, pH-д мэдрэмтгий."],
+q:[["Уургийн мономер юу вэ?","Амин хүчил."],["Фермент яагаад өндөр температурт ажиллахаа больдог вэ?","Уургийн бүтэц нь устаж (денатураци), идэвхт төв нь өөрчлөгддөг."],["Целлюлоз ямар бүлгийн бодис вэ?","Нүүрс ус. Ургамлын эсийн ханын гол бодис."]]},
+{id:"metab",n:"Бодисын солилцоо",t:"Бодисын солилцоо ба энерги",p:[
+"<div class='eq'>Фотосинтез: CO₂ + H₂O + гэрэл → глюкоз + O₂</div>Гэрлийн үе шат тилакоидод, харанхуйн үе шат (Кальвины мөчлөг) стромад явагдана.",
+"<div class='eq'>Эсийн амьсгал: глюкоз + O₂ → CO₂ + H₂O + АТФ</div>Гликолиз цитоплазмд, Кребсийн мөчлөг ба электрон дамжуулах гинж митохондрид явагдана.",
+"<b>Агааргүй амьсгал:</b> хүчилтөрөгчгүй үед гликолизийн дараа сүүн хүчлийн эсвэл спиртийн исгэлт явагдана. Энерги бага ялгарна."],
+q:[["Гэрлийн үе шат хаана явагддаг вэ?","Хлоропластын тилакоидод."],["Гликолиз хаана явагдах вэ?","Эсийн цитоплазмд."],["Аль үйл явц O₂ ялгаруулдаг вэ?","Фотосинтезийн гэрлийн үе шат."]]},
+{id:"division",n:"Эсийн хуваагдал",t:"Эсийн хуваагдал",p:[
+"<b>Эсийн мөчлөг:</b> интерфаз (G1, S, G2) ба хуваагдал. ДНХ S үед хоёр дахин нэмэгдэнэ.",
+"<b>Митоз:</b> профаз → метафаз → анафаз → телофаз. Удамшлын хувьд ижил 2 эс үүснэ. Өсөлт, нөхөн сэргэлтэд оролцоно.",
+"<b>Мейоз:</b> хоёр удаа хуваагдаж, хромосомын тоо хоёр дахин цөөрсөн 4 эс (бэлгийн эс) үүснэ. Кроссинговер удамшлын олон янз байдлыг нэмэгдүүлнэ."],
+q:[["Анафазад юу болдог вэ?","Хроматидууд эсийн хоёр туйл руу салан хөдөлнө."],["Мейозын үр дүнд хэдэн эс үүсэх вэ?","4 эс, хромосомын тоо нь хагас."],["Кроссинговер хэзээ болдог вэ?","Мейозын эхний хуваагдлын профазад."]]},
+{id:"genetics",n:"Удамзүй",t:"Удамзүй",p:[
+"<b>Мендель хууль:</b> давамгайлах хууль, ялгарах хууль, тусгаар удамших хууль.",
+"<b>Нэр томьёо:</b> генотип (ген), фенотип (шинж), аллель, гомозигот (AA, aa), гетерозигот (Aa).",
+"<b>Пуннетийн тор:</b> Aa × Aa → 1 AA : 2 Aa : 1 aa. Фенотипээр 3 : 1.",
+"<b>Хүйстэй холбоотой удамшил:</b> өнгө таних дутагдал, гемофили (X хромосомоор).",
+"<div class='eq'>ДНХ → (транскрипц) → иРНХ → (трансляц) → уураг</div>",
+"<b>Мутаци:</b> генийн, хромосомын, геномын мутаци гэж ангилна."],
+q:[["Aa × aa загварлалтын үр удмын харьцаа хэд вэ?","1 Aa : 1 aa, фенотипээр 1 : 1."],["Транскрипц хаана явагдах вэ?","Эукариотод цөмд. ДНХ-ээс иРНХ нийлэгжинэ."],["Эрэгтэй хүнд X-холбоот дам шинж яагаад илүү гардаг вэ?","Нэг л X хромосомтой тул дам аллелийг дарах хоёр дахь X байхгүй."]]},
+{id:"evolution",n:"Хувьсал",t:"Хувьсал",p:[
+"<b>Дарвины байгалийн шалгарал:</b> организмууд олон янз, өвөрмөц шинжтэй. Орчинд тохирсон нь илүү амьд үлдэж, үр төл үлдээнэ.",
+"<b>Хувьслын нотолгоо:</b> чулуужсан олдвор, харьцуулсан анатоми (гомолог эрхтэн), молекул биологи (ДНХ-ийн ижил төстэй байдал), эмбриологи.",
+"<b>Дасан зохицол ба төрөл зүйл үүсэх:</b> популяци тусгаарлагдан удамшлын хувьд ялгарснаар шинэ зүйл үүснэ."],
+q:[["Гомолог эрхтэн гэж юу вэ?","Үүсэл гарал нэг, үүрэг нь өөр байж болох эрхтэн (жишээ нь хүний гар, сарьсан багваахайн далавч)."],["Байгалийн шалгарлын үндсэн нөхцөл юу вэ?","Хувьсамтгай чанар, удамшил, амьдралын төлөөх тэмцэл."]]},
+{id:"ecology",n:"Экологи",t:"Экологи",p:[
+"<b>Экосистем:</b> амьд организм ба тэдний орчны цогц. Хүнсний гинж, хүнсний сүлжээ үүсгэнэ.",
+"<b>Энергийн пирамид:</b> трофик түвшин ахих бүрд энергийн ойролцоогоор 10% дамжина.",
+"<b>Бодисын эргэлт:</b> нүүрстөрөгч, азот, усны эргэлт.",
+"<b>Популяци:</b> хэмжээ нь төрөлт, үхэл, шилжилт хөдөлгөөнөөс хамаарна. Хязгаарлагч хүчин зүйлс өсөлтийг зохицуулна.",
+"<b>Хамгаалал:</b> биологийн төрөл зүйлийн хомсдол, хүний нөлөө, байгаль хамгааллын арга хэмжээ."],
+q:[["Хүнсний гинжинд үйлдвэрлэгч гэж хэнийг хэлэх вэ?","Фотосинтез хийдэг ургамал, замаг."],["Яагаад хүнсний гинж ихэвчлэн 4–5 холбоосоос хэтрэхгүй вэ?","Түвшин бүрт энерги ихэнхдээ алдагдаж, дараагийн түвшинд ойролцоогоор 10% л дамждаг."]]}
+];
+var tabs=document.getElementById('tabs'),view=document.getElementById('view');
+T.forEach(function(x){var a=document.createElement('a');a.href='#'+x.id;a.textContent=x.n;a.dataset.id=x.id;tabs.appendChild(a)});
+function show(){
+ var id=(location.hash||'').slice(1),i=T.findIndex(function(x){return x.id===id});if(i<0)i=0;var x=T[i];
+ Array.prototype.forEach.call(tabs.children,function(a){var on=a.dataset.id===x.id;a.setAttribute('aria-current',on);if(on)a.scrollIntoView({block:'nearest',inline:'center'})});
+ var h='<h2>'+x.t+'</h2><div class="pts">'+x.p.map(function(s){return '<div class="pt">'+s+'</div>'}).join('')+'</div>';
+ h+='<h3>Өөрийгөө шалга</h3><p class="sub">Асуултыг дарж хариуг харна.</p>';
+ h+=x.q.map(function(q){return '<div class="q" data-open="false"><button type="button">'+q[0]+'</button><div class="a">'+q[1]+'</div></div>'}).join('');
+ var pr=T[i-1],nx=T[i+1];
+ h+='<div class="pager"><span>'+(pr?'<a href="#'+pr.id+'">← '+pr.n+'</a>':'')+'</span><span>'+(nx?'<a href="#'+nx.id+'">'+nx.n+' →</a>':'')+'</span></div>';
+ view.innerHTML=h;window.scrollTo(0,0);
+}
+view.addEventListener('click',function(e){var b=e.target.closest('.q button');if(b){var q=b.parentNode;q.dataset.open=q.dataset.open==='true'?'false':'true'}});
+window.addEventListener('hashchange',show);show();
+document.getElementById('th').addEventListener('click',function(){
+ var r=document.documentElement,d=r.getAttribute('data-theme'),sysDark=matchMedia('(prefers-color-scheme:dark)').matches;
+ var cur=d||(sysDark?'dark':'light');r.setAttribute('data-theme',cur==='dark'?'light':'dark');
+});
+</script>
+</body>
+</html>
